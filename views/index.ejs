@@ -1,0 +1,42 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>My Notes App</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src ="script.js"></script>
+</head>
+
+<body>
+
+    <h1>My Notes App</h1>
+
+    <form action="/notes" method="POST">
+
+        <textarea 
+            name="note"
+            placeholder="Write your note..."
+            required>
+        </textarea>
+
+        <button type="submit">Add Note</button>
+
+    </form>
+
+    <h2>My Saved Notes</h2>
+
+    <% notes.forEach((note, index) => { %>
+
+        <div class="note">
+
+            <p><%= note %></p>
+
+            <form action="/delete/<%= index %>" method="POST">
+                <button type="submit">Delete</button>
+            </form>
+
+        </div>
+
+    <% }) %>
+
+</body>
+</html>
